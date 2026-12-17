@@ -71,7 +71,7 @@ var sexpress = (function(exports) {
       <video height="${this.height}" width="${this.width}" part="video" muted playsinline></video>
       <dialog part="dialog">
         <form method="dialog" part="form">
-          <textarea spellcheck="false" part="textarea"></textarea>
+          <textarea spellcheck="false" part="textarea" autofocus></textarea>
           <menu part="menu">
             <li><input type="submit" value="Update"></li>
             <li><button value="Cancel">Back</button></li>
@@ -93,7 +93,6 @@ var sexpress = (function(exports) {
         textarea.dispatchEvent(inputevent)
       })
 
-      const video = this.shadowRoot.querySelector("video")
       const dialog = this.shadowRoot.querySelector("dialog")
 
       dialog.addEventListener("close", () => {
@@ -106,6 +105,8 @@ var sexpress = (function(exports) {
           document.exitPictureInPicture()
         }
       })
+
+      const video = this.shadowRoot.querySelector("video")
 
       this.addEventListener("edit", async function onedit() {
         if (document.pictureInPictureEnabled) {

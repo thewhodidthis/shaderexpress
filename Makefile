@@ -1,5 +1,2 @@
-bundle: rollup dprint
-rollup:
-	rollup main.js --format iife --file sexpress.js --name sexpress
-dprint:
-	dprint fmt sexpress.js
+js:
+	deno run -A npm:rollup@4 main.js --format iife --name sexpress --silent | dprint fmt --stdin sexpress.js > sexpress.js
